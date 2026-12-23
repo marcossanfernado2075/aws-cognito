@@ -26,12 +26,17 @@ resource "aws_cognito_user_pool_client" "cognito_pool_client" {
   ]
   allowed_oauth_scopes = ["email", "openid", "phone"]
 
+
+
   # Authentication flows
   explicit_auth_flows = [
-    "ALLOW_USER_AUTH",
+    "ALLOW_USER_PASSWORD_AUTH",
     "ALLOW_USER_SRP_AUTH",
     "ALLOW_REFRESH_TOKEN_AUTH"
   ]
+
+
+
 
   callback_urls = [
     "https://${aws_cloudfront_distribution.cdn.domain_name}"
@@ -55,11 +60,17 @@ resource "aws_cognito_user_pool_client" "cognito_pool_client" {
   prevent_user_existence_errors = "ENABLED"
 }
 
+
+
+
 # Domain for Cognito User Pool
 resource "aws_cognito_user_pool_domain" "cognito_domain" {
-  domain       = "user-pool-domain-yz"
+  domain       = "user-pool-domain-marcos-2025"
   user_pool_id = aws_cognito_user_pool.cognito_pool.id
 }
+
+
+
 
 resource "null_resource" "cognito_dependency" {
   depends_on = [
