@@ -1,5 +1,5 @@
 # aws-cognito
-Web server with Cognito
+Web server with Cognito2
 
 ## Requirements
 - Terraform v1.7.5
