@@ -1,5 +1,5 @@
 # aws-cognito
-Web server with Cognito2
+Web server with Cognito2-22
 
 ## Requirements
 - Terraform v1.7.5
@@ -57,4 +57,8 @@ Block public access Off.
 
 ### Client deployment
 - to build and deploy client just create branch `deploy-client` and push it with force update flag;
+<<<<<<< HEAD
+# Despliegue de infraestructura
+=======
 #cambio Despliegue de infraestructura
+>>>>>>> main

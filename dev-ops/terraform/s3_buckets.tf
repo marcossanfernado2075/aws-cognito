@@ -1,5 +1,5 @@
 resource "aws_s3_bucket" "cognito_static_website" {
-  bucket        = "${terraform.workspace}-static-website-cognito-app-yz"
+  bucket        = "${terraform.workspace}-static-website-cognito-app-yz-marcos2075"
   force_destroy = true
 }
 
