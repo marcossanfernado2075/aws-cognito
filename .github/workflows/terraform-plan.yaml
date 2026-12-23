@@ -8,7 +8,9 @@ jobs:
     name: 'Plan Terraform'
 
     # Only execute if this is a pull request issue and a comment /plan master has been made
-    if: ${{ github.event.issue.pull_request && (github.event.comment.body == '/plan prod') }}
+
+    if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, '/plan prod') }}
+
     runs-on: ubuntu-latest
     permissions:
       id-token: write
