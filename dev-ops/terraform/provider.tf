@@ -6,7 +6,7 @@ terraform {
     }
   }
   backend "s3" {
-    bucket = "amazon-cognito-web-server-terraform-state"
+    bucket = "amazon-cognito-web-server-terraform-state-marcos"
     key    = "terraform.tfstate"
     region = "us-east-1"
   }

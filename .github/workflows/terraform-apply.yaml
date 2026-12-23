@@ -8,7 +8,8 @@ jobs:
     name: 'Apply Terraform'
 
     # Only execute if this is a pull request and the comment /apply prod was made and the issue has the planned label
-    if: ${{ github.event.issue.pull_request && (github.event.comment.body == '/apply prod') && contains(github.event.issue.labels.*.name, 'prod_planned') }}
+
+    if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, '/apply prod') && contains(github.event.issue.labels.*.name, 'prod_planned') }}
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -38,10 +39,13 @@ jobs:
           base_branch=$(echo "$response" | jq --raw-output .base.ref)
           echo "Base branch: $base_branch"
           
-          if [ $base_branch != master ]; then
-            echo "Skipping. Can run only for PR to a 'master' branch"
-            return
+
+
+          if [ "$base_branch" != "main" ] && [ "$base_branch" != "master" ]; then
+            echo "Skipping. Can run only for PR to 'main' or 'master' branch"
+            exit 0
           fi
+
 
       # Checkout the repository to the GitHub Actions runner
       - name: Checkout
